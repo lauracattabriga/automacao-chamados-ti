@@ -1,0 +1,269 @@
+{
+  "name": "Automacao_Chamados_TI",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "chamados-ti",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "8ec935a1-4c5a-460f-ad0b-ab298183ea21",
+      "name": "Webhook",
+      "webhookId": "c5a82851-0f46-4661-bdb5-42c3604d6815",
+      "notesInFlow": false
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1HaLJ0nxhSGgLLmq0bUi4gW93tS-i-I_5Vc1ICYEaai0/edit?gid=0#gid=0",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "chamados",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HaLJ0nxhSGgLLmq0bUi4gW93tS-i-I_5Vc1ICYEaai0/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "data_abertura": "={{$json.data_abertura}}",
+            "usuario": "={{$json.usuario}}",
+            "setor": "={{$json.setor}}",
+            "tipo_chamado": "={{$json.tipo_chamado}}",
+            "descricao": "={{$json.descricao}}",
+            "prioridade": "={{$json.prioridade}}",
+            "status": "=Aberto",
+            "tempo_atendimento_horas": "=0"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "id_chamado",
+              "displayName": "id_chamado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "data_abertura",
+              "displayName": "data_abertura",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "usuario",
+              "displayName": "usuario",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "setor",
+              "displayName": "setor",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "tipo_chamado",
+              "displayName": "tipo_chamado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "descricao",
+              "displayName": "descricao",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "prioridade",
+              "displayName": "prioridade",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "responsavel",
+              "displayName": "responsavel",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "tempo_atendimento_horas",
+              "displayName": "tempo_atendimento_horas",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "cellFormat": "USER_ENTERED"
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        416,
+        0
+      ],
+      "id": "77e1105b-2e36-4a29-98b1-8f67a04448d6",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "6uWNLebeqFwj5YnU",
+          "name": "cattabrigalaura@gmail.com"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "bd036fb2-d044-48ce-b348-9e92cd47e76e",
+              "name": "usuario",
+              "value": "={{ $json.body.usuario}}",
+              "type": "string"
+            },
+            {
+              "id": "5d2466d5-0e4f-44b9-8882-6ee8067e88ba",
+              "name": "setor",
+              "value": "={{ $json.body.setor}}",
+              "type": "string"
+            },
+            {
+              "id": "e2c97969-08b5-4c26-8b0c-bdd5dd609bf3",
+              "name": "tipo_chamado",
+              "value": "={{ $json.body.tipo_chamado}}",
+              "type": "string"
+            },
+            {
+              "id": "b6c2f6a1-49a1-4891-8806-ff2e4c19e909",
+              "name": "descricao",
+              "value": "={{ $json.body.descricao}}",
+              "type": "string"
+            },
+            {
+              "id": "b46e060a-dcba-43dd-a61f-f34bd24410a8",
+              "name": "prioridade",
+              "value": "={{ $json.body.prioridade}}",
+              "type": "string"
+            },
+            {
+              "id": "1f668753-3731-4d81-b769-d948603fdcdf",
+              "name": "data_abertura",
+              "value": "={{ $json.body.data}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        208,
+        0
+      ],
+      "id": "711ef5f8-c7df-4cd3-bd8a-64c4f5e11b9a",
+      "name": "Edit Fields"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        []
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "4e88c78a-cf6f-49c8-8be7-49ad6170ab56",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5039bb65ca76218ce0472312e3dc420428cade898d7ba49d994e2d7a38c723f3"
+  },
+  "id": "ir7Wa4m8nyIeHvfTqpIv4",
+  "tags": []
+}
